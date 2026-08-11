@@ -1,0 +1,119 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="MasterPageAdmin.master.cs" Inherits="MasterPageAdmin" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title></title>
+    <asp:ContentPlaceHolder id="head" runat="server">
+    </asp:ContentPlaceHolder>
+     <link rel="stylesheet" type="text/css" href="Css/MasterPageAdmin.css" />
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/3.0.0/uicons-bold-straight/css/uicons-bold-straight.css'>
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/3.0.0/uicons-bold-rounded/css/uicons-bold-rounded.css">
+    <link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=TH+Sarabun+New:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+</head>
+<body>
+    <form id="form1" runat="server">
+        <nav id ="Header">
+           <div class="nav-container">
+
+        <!-- โลโก้ -->
+        <div class="nav-logo">
+            <a href="<%= ResolveUrl("~/Admin/AddProduct.aspx") %>">
+                <img src="/image/Background/เรือนพระเครื่อง.png" alt="LogoMain" />
+            <div class="logo-text">
+                <span class="thai">เรือนพระเครื่อง</span>
+                <span class="eng">Ruan Phra Khrueng</span>
+            </div>
+            </a>
+        </div>
+
+        <!-- เมนู -->
+        <ul class="nav-menu">
+            <li><a href="<%= ResolveUrl("~/index.aspx") %>">หน้าแรก</a></li>
+            <li><a href="<%= ResolveUrl("~/Admin/OrderManage.aspx") %>">ออเดอร์</a></li>
+            <li><a href="<%= ResolveUrl("~/Admin/ManageUser.aspx") %>">ผู้ใช้</a></li>
+            <li><a href="<%= ResolveUrl("~/Admin/AdminDashboard.aspx") %>">ยอดขาย</a></li>
+            <li><a href="<%= ResolveUrl("~/Admin/AddProduct.aspx") %>">จัดการสินค้า</a></li>
+        </ul>
+
+       
+
+    <asp:Panel ID="pnlGuest" runat="server">
+        <a href="<%= ResolveUrl("~/Account/Login.aspx") %>" class="icon">
+            <i class="fi fi-bs-user"></i>
+        </a>
+    </asp:Panel>
+
+    <asp:Panel ID="pnlUser" runat="server" Visible="false">
+        <span class="username-label">
+            <asp:Label ID="lblUsername" runat="server" Text="Admin"></asp:Label>
+        </span>
+        
+        <asp:LinkButton ID="btnLogout" runat="server" CssClass="logout-btn" OnClick="btnLogout_Click">
+            <i class="fi fi-bs-sign-out-alt"></i>
+        </asp:LinkButton>
+    </asp:Panel>
+</div>
+    </div>
+        </nav>
+        <div id ="content_area">
+            <asp:ContentPlaceHolder id="ContentPlaceHolder1" runat="server">
+        
+            </asp:ContentPlaceHolder>
+        </div>
+
+        <footer class="footer">
+    <div class="footer-container">
+
+        <!-- คอลัมน์ซ้าย -->
+        <div class="footer-col">
+            <h2 class="footer-title">ศูนย์พระเครื่องสยาม</h2>
+            <p>
+                แหล่งรวบรวมวัตถุมงคลเครื่องรางของขลังพระ<br />
+                เครื่องยอดนิยมมุ่งมั่นสืบสานพุทธศิลป์ไทยด้วย<br />
+                ความซื่อสัตย์และศรัทธา
+            </p>
+        </div>
+
+        <!-- คอลัมน์กลาง -->
+        <div class="footer-col">
+            <div class="footer-col menu">
+                 <h3>เมนู</h3>
+                    <ul>
+                     <li><a href="Default.aspx">หน้าแรก</a></li>
+                     <li><a href="Shop.aspx">เช่าพระ</a></li>
+                     <li><a href="#">ตรวจสอบสถานะพัสดุ</a></li>
+                    </ul>
+             </div>
+
+        </div>
+
+        <!-- คอลัมน์ขวา -->
+        <div class="footer-col">
+            <div class="footer-col contact">
+                <h3>ติดต่อเรา</h3>
+                    <p>📞 099-999-9999</p>
+                    <p>📩 @siamamulet</p>
+                    <p>🏢 พันธ์ทิพย์พลาซ่า ชั้น3</p>
+                    <p>⏰ เปิดทำการทุกวัน 10.00 - 18.00 น.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2024 Siam Amulet Center. All rights reserved.
+    </div>
+</footer>
+
+
+        <asp:ContentPlaceHolder ID="scripts" runat="server" />
+    </form>
+</body>
+</html>

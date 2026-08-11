@@ -1,0 +1,317 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="MasterPageUser.master.cs" Inherits="MasterPageA" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title></title>
+    <asp:ContentPlaceHolder id="head" runat="server">
+    </asp:ContentPlaceHolder>
+    <link rel="stylesheet" type="text/css" href="Css/MasterPageUser.css" />
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/3.0.0/uicons-bold-straight/css/uicons-bold-straight.css'>
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/3.0.0/uicons-bold-rounded/css/uicons-bold-rounded.css">
+    <link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=TH+Sarabun+New:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+</head>
+    
+<body>
+    <form id="form1" runat="server">
+        <nav id="Header">
+        <div class="nav-container">
+
+            <div class="nav-logo">
+                <a href="index.aspx">
+                    <img src="image/Background/เรือนพระเครื่อง.png" alt="LogoMain" />
+                    <div class="logo-text">
+                        <span class="thai">เรือนพระเครื่อง</span>
+                        <span class="eng">Ruan Phra Khrueng</span>
+                    </div>
+                </a>
+            </div>
+
+            <ul class="nav-menu">
+                <li><asp:HyperLink NavigateUrl="~/index.aspx" runat="server">หน้าเเรก</asp:HyperLink></li>
+                <li><asp:HyperLink NavigateUrl="~/Product.aspx" runat="server">เช่าพระ</asp:HyperLink></li>
+                <li><a href="History.aspx">ประวัติ</a></li>
+                <li><asp:HyperLink NavigateUrl="~/MyOrder.aspx" runat="server">คำสั่งซื้อ</asp:HyperLink></li>
+                <li runat="server" id="liAdmin">
+                    <asp:LinkButton ID="btnAdmin" runat="server" OnClick="btnAdmin_Click">จัดการ</asp:LinkButton>
+                </li>
+            </ul>
+
+            <div class="nav-icons">
+
+                <a href="javascript:void(0)" class="icon cart-icon" onclick="handleCartClick()">
+                    <i class="fi fi-bs-shopping-bag"></i>
+                    <span class="badge" id="cartCount" style="display:none">0</span>
+                </a>
+
+                <asp:Panel ID="pnlGuest" runat="server">
+                    <a href="/Account/Login.aspx" class="icon user-icon">
+                        <i class="fi fi-bs-user"></i>
+                    </a>
+                </asp:Panel>
+
+                <asp:Panel ID="pnlUser" runat="server">
+                    <span class="username-label">
+                        <asp:Label ID="lblUsername" runat="server" />
+                    </span>
+
+                    <asp:LinkButton ID="btnLogout" runat="server"
+                        OnClick="btnLogout_Click"
+                        CssClass="logout-btn"
+                        ToolTip="ออกจากระบบ">
+                        <i class="fi fi-bs-sign-out-alt"></i>
+                    </asp:LinkButton>
+                </asp:Panel>
+
+            </div>
+        </div>
+    </nav>
+
+    <div id="content_area">
+        <asp:ContentPlaceHolder id="ContentPlaceHolder1" runat="server" />
+    </div>
+
+    <footer class="footer">
+    <div class="footer-container">
+
+        <div class="footer-col">
+            <h2 class="footer-title">ศูนย์พระเครื่องสยาม</h2>
+            <p>
+                แหล่งรวบรวมวัตถุมงคลเครื่องรางของขลังพระ<br />
+                เครื่องยอดนิยมมุ่งมั่นสืบสานพุทธศิลป์ไทยด้วย<br />
+                ความซื่อสัตย์และศรัทธา
+            </p>
+        </div>
+
+        <div class="footer-col menu">
+             <h3>เมนู</h3>
+             <ul>
+                 <li><a href="index.aspx">หน้าแรก</a></li>
+                 <li><a href="Product.aspx">เช่าพระ</a></li>
+                 <li><a href="History.aspx">ประวัติ</a></li>
+                 <li><a href="MyOrder.aspx">คำสั่งซื้อ</a></li>
+             </ul>
+        </div>
+
+        <div class="footer-col contact">
+            <h3>ติดต่อเรา</h3>
+            <p>📞 099-999-9999</p>
+            <p>📩 @siamamulet</p>
+            <p>🏢 พันธ์ทิพย์พลาซ่า ชั้น3</p>
+            <p>⏰ เปิดทำการทุกวัน 10.00 - 18.00 น.</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2024 Siam Amulet Center. All rights reserved.
+    </div>
+</footer>
+
+    <!-- Cart Overlay -->
+    <div id="cartOverlay" class="cart-overlay" onclick="closeCart()"></div>
+
+    <!-- Cart Panel -->
+    <div id="cartPanel" class="cart-panel">
+        <div class="cart-header">
+            <div class="cart-title">
+                <i class="fi fi-bs-shopping-cart"></i>
+                <span>ตะกร้าสินค้า</span>
+            </div>
+
+            <!-- ✅ FIX: ใส่ type="button" -->
+            <button type="button" class="cart-close" onclick="closeCart()">×</button>
+        </div>
+
+        <div id="cartItems" class="cart-items"></div>
+
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>ราคารวม</span>
+                <span id="cartTotal">฿0</span>
+            </div>
+
+            <!-- ✅ FIX: ใส่ type="button" -->
+            <button type="button" class="checkout-btn" onclick="goToOrder()">
+                ดำเนินการชำระเงิน
+            </button>
+        </div>
+    </div>
+
+        <asp:ContentPlaceHolder ID="scripts" runat="server" />
+
+        <script>
+            function updateCartBadge(count) {
+                var badge = document.getElementById("cartCount");
+
+                if (badge) {
+                    if (count > 0) {
+                        // ถ้ามีสินค้า: แสดงตัวเลข
+                        badge.style.display = "flex";
+                        badge.innerText = count;
+                    } else {
+                        // ถ้าเป็น 0: ซ่อนตัวเลขทันที
+                        badge.style.display = "none";
+                    }
+                }
+            }
+
+            document.addEventListener("DOMContentLoaded", function () {
+                // โหลดจำนวนตะกร้าตอนเปิดหน้า
+                // แก้จาก "Cart.aspx/GetCartCount" เป็น "Product.aspx/GetCartCount"
+                fetch("Product.aspx/GetCartCount", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: "{}"
+                })
+                    .then(res => res.json())
+                    .then(data => {
+                        // เช็คว่ามีข้อมูลส่งกลับมาจริงไหม
+                        if (data.d) {
+                            updateCartBadge(data.d.count);
+                        }
+                    })
+                    .catch(err => console.error("Error loading badge:", err));
+            });
+
+            function openCart() {
+                var overlay = document.getElementById("cartOverlay");
+                var panel = document.getElementById("cartPanel");
+
+                if (!overlay || !panel) {
+                    console.warn("Cart elements not found");
+                    return;
+                }
+
+                overlay.style.display = "block";
+                panel.classList.add("active");
+
+                loadCart();
+            }
+
+            function closeCart() {
+                var overlay = document.getElementById("cartOverlay");
+                var panel = document.getElementById("cartPanel");
+
+                if (!overlay || !panel) return;
+
+                overlay.style.display = "none";
+                panel.classList.remove("active");
+            }
+
+            function loadCart() {
+                fetch("Product.aspx/GetCartItems", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: "{}"
+                })
+                    .then(res => res.json())
+                    .then(data => {
+                        const items = data.d;
+                        const cartItems = document.getElementById("cartItems");
+                        const cartTotal = document.getElementById("cartTotal");
+
+                        cartItems.innerHTML = "";
+                        let total = 0;
+
+                        if (!items || items.length === 0) {
+                            cartItems.innerHTML = "<p style='text-align:center; padding:20px;'>ไม่มีสินค้าในตะกร้า</p>";
+                            cartTotal.innerText = "฿0";
+                            updateCartBadge(0);
+                            return;
+                        }
+
+                        items.forEach(item => {
+                            const itemTotal = item.price * item.qty;
+                            total += itemTotal;
+
+                            cartItems.innerHTML += `
+                        <div class="cart-item">
+                            <img src="${item.image}" class="cart-img"/>
+                            <div class="cart-item-info">
+                                <div class="cart-item-name">${item.name}</div>
+                                <div class="cart-item-price">฿${item.price.toLocaleString()}</div>
+                                <div class="cart-qty">
+                                    <button type="button" onclick="changeQty(${item.id}, ${item.qty - 1})">➖</button>
+                                    <span>${item.qty}</span>
+                                    <button type="button" onclick="changeQty(${item.id}, ${item.qty + 1})">➕</button>
+                                </div>
+                            </div>
+                            <div class="cart-delete" onclick="removeItem(${item.id})">🗑</div>
+                        </div>
+                        `;
+                        });
+
+                        cartTotal.innerText = "฿" + total.toLocaleString();
+                        updateCartBadge(items.reduce((sum, i) => sum + i.qty, 0));
+                    });
+            }
+
+            function changeQty(id, qty) {
+                if (qty < 1) return; // ป้องกันจำนวนเป็น 0 หรือติดลบ (ถ้าต้องการลบให้ใช้ปุ่มถังขยะ)
+                fetch("Product.aspx/UpdateCartQty", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ amuletId: id, qty: qty })
+                })
+                    .then(() => {
+                        loadCart();
+                    });
+            }
+
+            function removeItem(id) {
+                fetch("Product.aspx/RemoveFromCart", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ amuletId: id })
+                })
+                    .then(() => {
+                        loadCart();
+                    });
+            }
+
+            function handleCartClick() {
+                fetch("Product.aspx/CheckLogin", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: "{}"
+                })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (!data.d.loggedIn) {
+                            alert("กรุณาเข้าสู่ระบบก่อนใช้งานตะกร้าสินค้า");
+                            window.location.href = "/Account/Login.aspx";
+                            return;
+                        }
+                        openCart();
+                    })
+                    .catch(err => {
+                        console.error(err);
+                        // กรณี Error อาจจะเปิดตะกร้าเลย หรือแจ้งเตือน
+                        alert("เกิดข้อผิดพลาด กรุณาลองใหม่");
+                    });
+            }
+
+            function goToOrder() {
+                fetch("Product.aspx/CheckLogin", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: "{}"
+                })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (!data.d.loggedIn) {
+                            alert("กรุณาเข้าสู่ระบบก่อนดำเนินการสั่งซื้อ");
+                            window.location.href = "/Account/Login.aspx";
+                        } else {
+                            window.location.href = "/OrderUser.aspx";
+                        }
+                    });
+            }
+        </script>
+    </form>
+</body>
+</html>

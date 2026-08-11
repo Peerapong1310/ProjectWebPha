@@ -1,0 +1,21 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Build output
+bin/
+obj/
+
+# NuGet packages
+packages/
+
+# Backup files
+*.bak
+
+# Temporary files
+*.tmp
+*.log
+
+# Publish files
+publish/

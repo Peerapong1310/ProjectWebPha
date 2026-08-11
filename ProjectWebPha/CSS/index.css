@@ -1,0 +1,229 @@
+﻿* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+/* กล่องใหญ่ */
+.hero-banner {
+    width: 100%;
+    height: 500px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* แต่ละสไลด์ */
+.hero-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1.2s ease-in-out;
+}
+
+    /* สไลด์ที่แสดงอยู่ */
+    .hero-slide.active {
+        opacity: 1;
+    }
+
+/* หมวดหมู่ */
+.category-section {
+    background-color: #FEF9EE;
+    padding: 50px 0 120px; /* เอา 40px ออก */
+    text-align: center;
+}
+
+/* หัวข้อ */
+.section-title {
+    font-size: 28px;
+    color: #450A0A;
+    margin-bottom: 30px;
+    font-family: 'Charm', cursive;
+    position: relative;
+}
+
+    .section-title::after {
+        content: "";
+        display: block;
+        width: 80px;
+        height: 3px;
+        background-color: #D4AF37;
+        margin: 10px auto 0;
+    }
+
+/* Grid */
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 70px; /* ระยะซ้ายขวาเท่ากับ promo */
+}
+
+/* Card */
+.category-card {
+    background-color: transparent; /* เดิมเป็น #000 */
+    border-radius: 12px;
+    overflow: visible; /* ให้ข้อความโผล่ออกนอกกรอบได้ */
+    text-decoration: none;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+    /* รูป */
+    .category-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        display: block;
+        background-color: #000;
+        border-radius: 12px; /* มุมโค้งเฉพาะรูป */
+    }
+
+    /* ข้อความ */
+    .category-card span {
+        display: block;
+        margin-top: 10px; /* เว้นระยะจากรูป */
+        color: #450A0A; /* สีตามธีมพื้นหลัง */
+        font-size: 18px;
+        background-color: transparent; /* ไม่มีกล่อง */
+        font-family: 'TH Sarabun New', sans-serif;
+        text-align: center;
+    }
+
+    /* Hover เอฟเฟกต์ */
+    .category-card:hover {
+        transform: translateY(-8px) scale(1.03);
+        box-shadow: 0 12px 25px rgba(0,0,0,0.35);
+    }
+
+
+
+.promo-section {
+    background: linear-gradient(to bottom, #7a0d0d, #3a0404);
+    padding: 0 0 80px;
+    color: #f5c86a;
+}
+
+/* แถบบน */
+.promo-header {
+    background: linear-gradient(to right, #5a0b0b, #b01616);
+    padding: 50px 0; /* เอา 70px ออก */
+}
+.promo-inner {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 70px; /* ระยะซ้ายขวาเท่ากันเป๊ะ */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.promo-text {
+    text-align: left;
+}
+
+/* ข้อความซ้าย */
+.promo-text h2 {
+    font-size: 40px;
+    color: #ffffff;
+    font-family: 'Kanit', sans-serif;
+    line-height: 1.2;
+    margin-bottom: 5px;
+}
+
+.promo-text p {
+    font-size: 20px;
+     font-family: 'Kanit', sans-serif;
+     line-height: 1.2;
+    color:#FDED9C;
+}
+
+/* ปุ่มขวา */
+.promo-btn {
+    background: #ffffff;
+    color: #b01616;
+    padding: 18px 40px; /* ยาวขึ้นแนวนอน */
+    min-width: 280px; /* บังคับความยาวปุ่ม */
+
+    border-radius: 999px; /* ทรงแคปซูล */
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 600;
+    font-family: 'Kanit', sans-serif;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    letter-spacing: 0;
+    transition: all 0.25s ease;
+}
+
+    .promo-btn:hover {
+        background: #ffd700;
+        color: #450a0a;
+        transform: scale(1.05);
+    }
+
+/* กล่องการ์ด */
+.promo-cards {
+    max-width: 1200px;
+    margin: 60px auto 0;
+    padding: 0 70px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+/* การ์ดแต่ละใบ */
+.promo-card {
+    background: #7a0d0d;
+    border: 1px solid #b01616;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+    transition: all 0.3s ease;
+    position: relative; /* สำคัญมาก */
+}
+/* ไอคอน */
+.promo-icon {
+    width: 50px;
+    height: 50px;
+    background: #ff9800;
+    color: #ffffff;
+    display: flex; /* สำคัญ */
+    align-items: center; /* กลางแนวตั้ง */
+    justify-content: center; /* กลางแนวนอน */
+
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+    .promo-icon i {
+        display: block;
+        line-height: 1; /* ตัดระยะบรรทัดที่ทำให้ลอยขึ้น/ลง */
+        font-size: 26px; /* ปรับขนาดไอคอนตามใจ */
+    }
+
+/* หัวข้อการ์ด */
+.promo-card h3 {
+    font-size: 24px;
+    color: #FDED9C;
+    margin-bottom: 10px;
+    font-family: 'Charm', cursive;
+}
+
+/* เนื้อหา */
+.promo-card p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #DF9BAE;
+}
+

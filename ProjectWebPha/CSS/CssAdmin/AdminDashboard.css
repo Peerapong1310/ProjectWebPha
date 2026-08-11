@@ -1,0 +1,294 @@
+﻿/* AdminDashboard.css - Updated with Review System */
+
+/* --- 1. โครงสร้างหลัก (Main Structure) --- */
+.dashboard-container {
+    padding: 30px;
+    background-color: #f8f9fa; /* พื้นหลังสีเทาอ่อนสะอาดตา */
+    min-height: 100vh;
+    font-family: 'TH Sarabun New', sans-serif;
+}
+
+.page-header {
+    margin-bottom: 30px;
+    border-bottom: 2px solid #d4af37; /* เส้นขีดทอง */
+    padding-bottom: 15px;
+}
+
+    .page-header h2 {
+        color: #450A0A; /* สีแดงเข้มเลือดหมู */
+        margin: 0;
+        font-weight: bold;
+        font-size: 32px;
+    }
+
+/* --- 2. Cards แสดงยอด (Stats Cards) --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-left: 5px solid #ddd; /* สี Default */
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    /* สีขอบซ้ายของแต่ละการ์ด */
+    .stat-card.primary {
+        border-left-color: #d4af37;
+    }
+    /* ยอดขายรวม (ทอง) */
+    .stat-card.success {
+        border-left-color: #2e7d32;
+    }
+    /* ยอดขายวันนี้ (เขียว) */
+    .stat-card.info {
+        border-left-color: #1976d2;
+    }
+/* จำนวนออเดอร์ (ฟ้า) */
+
+.stat-info h3 {
+    margin: 0;
+    font-size: 28px;
+    color: #333;
+}
+
+.stat-info p {
+    margin: 5px 0 0;
+    color: #777;
+    font-size: 18px;
+}
+
+.stat-icon {
+    font-size: 45px;
+    opacity: 0.8; /* ปรับให้เข้มขึ้นนิดนึงเพื่อให้เห็นสีชัด */
+}
+
+/* --- 3. ส่วนของกราฟและตาราง (Sections) --- */
+.chart-section {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+    border: 1px solid #eee;
+}
+
+/* กล่องเอนกประสงค์ (ใช้ครอบตาราง หรือ ส่วนรีวิว) */
+.section-box {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    border: 1px solid #eee;
+    height: 100%; /* ให้สูงเท่ากันเมื่ออยู่ Flex */
+    box-sizing: border-box;
+}
+
+/* --- 4. ตาราง (Tables) --- */
+.custom-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+    .custom-table th {
+        background-color: #fffbf0; /* หัวตารางสีครีม */
+        color: #450A0A;
+        padding: 12px;
+        text-align: left;
+        border-bottom: 2px solid #d4af37;
+        font-size: 18px;
+    }
+
+    .custom-table td {
+        padding: 12px;
+        border-bottom: 1px solid #eee;
+        color: #333;
+        font-size: 16px;
+    }
+
+    .custom-table tr:hover {
+        background-color: #fcfcfc;
+    }
+
+/* --- 5. Badge สถานะ (Status) --- */
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.st-New {
+    background: #ffebee;
+    color: #c62828;
+    border: 1px solid #ef9a9a;
+}
+
+.st-Preparing {
+    background: #fff8e1;
+    color: #f57f17;
+    border: 1px solid #ffe082;
+}
+
+.st-Shipped {
+    background: #e3f2fd;
+    color: #1565c0;
+    border: 1px solid #90caf9;
+}
+
+.st-Completed,
+.st-Delivered {
+    background: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #a5d6a7;
+}
+
+.st-Cancelled {
+    background: #eceff1;
+    color: #546e7a;
+    border: 1px solid #cfd8dc;
+}
+
+
+/* ==========================================================================
+   ⭐ 6. ส่วนรีวิว (Review System Styles) - เพิ่มใหม่ ⭐
+   ========================================================================== */
+
+/* Layout Grid สำหรับรีวิว */
+.review-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* การ์ดรีวิวแต่ละใบ */
+.review-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    border: 1px solid #f0f0f0;
+    position: relative; /* เพื่อให้ icon quote อ้างอิงตำแหน่งได้ */
+    transition: all 0.2s;
+    overflow: hidden;
+}
+
+    .review-card:hover {
+        border-color: #d4af37;
+        box-shadow: 0 5px 15px rgba(212, 175, 55, 0.15);
+        transform: translateY(-2px);
+    }
+
+/* ส่วนหัวรีวิว (รูป + ชื่อ) */
+.review-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 2;
+}
+
+.customer-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* รูปวงกลมตัวอักษรย่อ */
+.avatar-circle {
+    width: 40px;
+    height: 40px;
+    background-color: #fffbf0;
+    border: 1px solid #d4af37;
+    color: #d4af37;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.customer-name {
+    font-weight: bold;
+    color: #333;
+    font-size: 16px;
+    margin: 0;
+}
+
+.review-date {
+    font-size: 12px;
+    color: #999;
+    display: block;
+}
+
+/* ดาว */
+.review-stars {
+    color: #ffc107; /* สีเหลืองทอง */
+    font-size: 14px;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 2;
+}
+
+/* ข้อความรีวิว */
+.review-comment {
+    color: #555;
+    font-size: 16px;
+    font-style: italic;
+    line-height: 1.4;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 2;
+}
+
+/* ชื่อสินค้าด้านล่าง */
+.review-product {
+    border-top: 1px solid #f9f9f9;
+    padding-top: 8px;
+    font-size: 12px;
+    color: #888;
+    position: relative;
+    z-index: 2;
+}
+
+    .review-product i {
+        color: #d4af37;
+        margin-right: 5px;
+    }
+
+/* ไอคอนเครื่องหมายคำพูดพื้นหลัง (ตกแต่ง) */
+.quote-icon {
+    position: absolute;
+    top: 5px;
+    right: 15px;
+    font-size: 60px;
+    color: rgba(212, 175, 55, 0.1); /* สีทองจางมากๆ */
+    font-family: serif;
+    line-height: 1;
+    pointer-events: none; /* ไม่ให้บิงการคลิก */
+    z-index: 1;
+}
+
+/* Flex Container สำหรับแบ่งหน้าจอด้านล่าง (ตารางซ้าย - รีวิวขวา) */
+.dashboard-bottom-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 30px;
+}

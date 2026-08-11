@@ -1,0 +1,287 @@
+﻿/* ================= THEME CONFIG ================= */
+:root {
+    --primary-red: #7d0a0a;
+    --accent-gold: #d4af37;
+    --text-dark: #333333;
+    --bg-gray: #f4f4f4;
+}
+
+/* ================= HERO SECTION ================= */
+.history-hero {
+    position: relative;
+    height: 450px;
+    background-image: url('../image/BackGround/BackGrond.png');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+    .history-hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(60, 0, 0, 0.9));
+        z-index: 1;
+    }
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+    max-width: 1000px; /* คุมความกว้าง */
+}
+
+    /* เจาะจง H1 ใน Hero */
+    .hero-content .hero-title {
+        font-size: 3.5rem; /* ใหญ่สะใจ */
+        font-weight: 700;
+        margin-bottom: 20px;
+        text-shadow: 0 4px 10px rgba(0,0,0,0.6);
+        color: #ffffff;
+    }
+
+    /* เจาะจง p ใน Hero */
+    .hero-content .hero-subtitle {
+        font-size: 1.6rem; /* ตัวรองใหญ่ขึ้น */
+        line-height: 1.6;
+        font-weight: 300;
+        color: #eeeeee;
+    }
+
+/* ================= CONTENT GENERAL ================= */
+.container-custom {
+    max-width: 1000px; /* บีบด้านข้างเข้ามาหน่อยเพื่อให้อ่านง่าย ไม่ยาวเกินไป */
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title {
+    font-size: 2.8rem; /* หัวข้อใหญ่ */
+    color: var(--primary-red);
+    position: relative;
+    display: inline-block;
+    padding-bottom: 15px;
+}
+
+    .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 5px;
+        background: var(--accent-gold);
+    }
+
+/* ================= STORY SECTION (สำคัญ: ปรับตัวหนังสือใหญ่) ================= */
+.about-section {
+    padding: 80px 0;
+    background-color: #fff;
+}
+
+/* กล่องเนื้อหา */
+.about-content {
+    text-align: left; /* จัดชิดซ้ายให้อ่านง่าย */
+    margin: 0 auto;
+}
+
+    /* *** ปรับฟอนต์เนื้อหาเฉพาะส่วนนี้ให้ใหญ่ *** */
+    .about-content p {
+        font-size: 1.5rem; /* ขนาดประมาณ 24px (ใหญ่ชัดเจน) */
+        line-height: 2; /* ระยะห่างบรรทัดโปร่งๆ */
+        color: #444; /* สีเทาเข้ม อ่านสบาย */
+        margin-bottom: 30px;
+        text-indent: 40px; /* ย่อหน้า */
+    }
+
+    /* ตัวเน้นข้อความ */
+    .about-content strong {
+        color: var(--primary-red);
+        font-weight: 600;
+    }
+
+/* Drop Cap (ตัวแรกใหญ่) */
+/* หา class นี้แล้วแก้เป็นแบบนี้ครับ */
+.drop-cap {
+    font-size: 4rem; /* ขนาดตัวอักษร */
+    float: left; /* ให้ตัวอักษรลอยซ้าย */
+    line-height: 0.8; /* ความสูงบรรทัด */
+    margin-right: 2px; /* <--- แก้ตรงนี้: ลดเหลือ 2px หรือ 0px ให้ชิดๆ กัน */
+    margin-top: 0px; /* ปรับลงนิดหน่อยถ้ามันลอยสูงไป */
+    color: var(--primary-red);
+    font-weight: bold;
+    font-family: 'Kanit', sans-serif;
+}
+
+/* ================= EXPERTISE SECTION ================= */
+.expertise-section {
+    padding: 60px 0;
+    background-color: var(--bg-gray);
+}
+
+.expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.expertise-item {
+    background: white;
+    padding: 30px 15px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    border-top: 4px solid var(--accent-gold);
+}
+
+    .expertise-item h4 {
+        font-size: 1.4rem; /* หัวข้อย่อยใหญ่ขึ้น */
+        margin: 15px 0 10px 0;
+        color: #222;
+    }
+
+    .expertise-item p {
+        font-size: 1.1rem; /* รายละเอียดอ่านง่าย */
+        color: #666;
+        line-height: 1.6;
+    }
+
+.expertise-icon {
+    font-size: 2.5rem;
+    color: var(--primary-red);
+}
+
+/* ================= VALUES SECTION ================= */
+.values-section {
+    padding: 80px 0;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.value-card {
+    background: #fff;
+    border: 1px solid #eee;
+    padding: 40px 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+}
+
+    .value-card h3 {
+        font-size: 1.6rem;
+        color: var(--primary-red);
+        margin: 20px 0;
+    }
+
+    .value-card p {
+        font-size: 1.2rem; /* เนื้อหาใน card ใหญ่ขึ้น */
+        line-height: 1.7;
+        color: #555;
+    }
+
+    .value-card i {
+        font-size: 3rem;
+        color: var(--accent-gold);
+    }
+
+/* ================= CONTACT SECTION ================= */
+.contact-section {
+    background-color: var(--primary-red);
+    color: white;
+    padding: 80px 0;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.contact-info h2 {
+    font-size: 2.5rem;
+    color: #fadd75;
+    margin-bottom: 20px;
+}
+
+.contact-info p {
+    font-size: 1.3rem; /* ข้อมูลติดต่อตัวใหญ่ */
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.contact-list li {
+    font-size: 1.3rem; /* รายการติดต่อตัวใหญ่ */
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.contact-list i {
+    font-size: 1.8rem;
+    margin-right: 20px;
+    color: var(--accent-gold);
+    width: 40px;
+    text-align: center;
+}
+
+.map-box {
+    height: 400px;
+    background: #fff;
+    padding: 5px;
+    border-radius: 8px;
+}
+
+    .map-box iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 992px) {
+    .expertise-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .expertise-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .section-title {
+        font-size: 2.2rem;
+    }
+}

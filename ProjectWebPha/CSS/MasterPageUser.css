@@ -1,0 +1,522 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'TH Sarabun New', 'Segoe UI', sans-serif;
+}
+
+/* แถบบน */
+#Header {
+    background-color: #450A0A ;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+    border-bottom: 1px solid rgba(255, 215, 0, 0.4); /* เส้นทองบาง */
+}
+
+/* คอนเทนเนอร์ */
+.nav-container {
+    width: 100%;
+    max-width: 1300px;
+    margin: auto;
+    padding: 0 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* โลโก้ */
+.nav-logo a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    background-color: #450A0A; /* สีเดียวกับ Header */
+    padding: 6px 0px 6px 0px;
+}
+
+/* รูปโลโก้ */
+.nav-logo img {
+    height: 60px;
+   
+}
+
+/* กล่องข้อความ */
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+/* ไทย */
+    .logo-text .thai {
+        font-size: 15px;
+        font-family: 'Charm', cursive;
+        font-weight: bold;
+        color: #f5c86a;
+        letter-spacing: 1px;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+    }
+
+/* อังกฤษ */
+    .logo-text .eng {
+        font-size: 10px;
+        color: #ffffff;
+        font-family: 'Charm', cursive;
+        font-style: italic;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+    }
+
+/* เมนูกลาง */
+.nav-menu {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1; /* ดันให้เมนูกินพื้นที่กลาง */
+}
+
+    .nav-menu li {
+        margin: 0 32px;
+    }
+
+    .nav-menu a {
+        text-decoration: none;
+        color: #FEF3C7;
+        font-size: 22px;
+        font-weight: bold;
+        padding: 6px;
+    }
+        .nav-menu a:hover {
+            color: #FFD700 !important;
+            transform: scale(1.15);
+        }
+
+/* พื้นที่เนื้อหาหลัก */
+
+
+
+/* ไอคอนขวา */
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative; /* เพิ่มบรรทัดนี้ */
+    z-index: 1001; /* เพิ่มบรรทัดนี้เพื่อให้สูงกว่า Panel */
+}
+
+  .cart-icon {
+        position: relative !important; /* บังคับให้เป็นจุดอ้างอิง */
+        display: inline-flex !important;
+        justify-content: center;
+        align-items: center;
+        overflow: visible !important; /* ห้ามตัดส่วนที่ล้น (เพื่อให้เลขโผล่ออกมาได้) */
+    }
+
+    /* บังคับสีลิงก์ทุกสถานะ */
+    .nav-icons .icon,
+    .nav-icons .icon:link,
+    .nav-icons .icon:visited,
+    .nav-icons .icon:hover,
+    .nav-icons .icon:active {
+        color: #ffffff !important; /* สีขาวปกติ */
+        text-decoration: none;
+    }
+
+        /* ตัวไอคอน */
+        .nav-icons .icon i {
+            font-size: 20px;
+            color: inherit !important;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        /* ตอน hover */
+        .nav-icons .icon:hover {
+            color: #FFD700 !important; /* ทอง */
+            transform: scale(1.15);
+        }
+
+    /* ปรับแต่งตัวเลขแจ้งเตือน (Badge สีแดง) */
+.nav-icons .badge {
+    position: absolute !important; /* ลอยอิสระ */
+    top: -5px !important; /* ขยับขึ้นบน */
+    right: -8px !important; /* ขยับไปทางขวาของตัวตะกร้า */
+
+    background-color: #ff3b30; /* สีแดง */
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    border-radius: 50%; /* วงกลม */
+    min-width: 18px;
+    height: 18px;
+    /* จัดเลขให้อยู่กลางวงกลม */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+
+
+/* ========================================= */
+/* ===== FOOTER (Copy from Admin Theme) ==== */
+/* ========================================= */
+
+.footer {
+    background: linear-gradient(to bottom, #4b0d0d, #2a0202);
+    color: #f5c86a;
+    padding: 50px 0 0;
+    font-family: 'TH Sarabun New', sans-serif;
+    position: relative;
+    margin-top: auto; /* ดัน Footer ลงล่างสุด */
+    width: 100%;
+}
+
+    .footer::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        height: 1px;
+        background: #AB1919;
+    }
+
+.footer-container {
+    max-width: 1300px;
+    margin: auto;
+    padding: 0 70px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+}
+
+/* คอลัมน์ */
+.footer-col h2,
+.footer-col h3,
+.footer-title {
+    margin-bottom: 15px;
+    color: #FDED9C;
+    font-size: 30px;
+}
+
+.footer-title {
+    font-family: 'Charm', cursive;
+    font-size: 26px;
+}
+
+.footer-col p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #DF9BAE;
+}
+
+/* เมนู */
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+    .footer-col ul li {
+        margin-bottom: 10px;
+    }
+
+        .footer-col ul li a {
+            text-decoration: none;
+            color: #DF9BAE;
+            font-size: 18px;
+            transition: all 0.2s ease;
+        }
+
+            .footer-col ul li a:hover {
+                color: #AB1919;
+                padding-left: 6px;
+            }
+
+/* จัดตำแหน่งเฉพาะคอลัมน์ (สำคัญมาก ต้องมี Class ใน HTML ให้ตรง) */
+.footer-col.menu {
+    justify-self: center;
+    text-align: left;
+}
+
+.footer-col.contact {
+    justify-self: start;
+    padding-left: 100px;
+}
+
+/* เส้นล่าง */
+.footer-bottom {
+    margin-top: 40px;
+    padding: 15px 0;
+    border-top: 1px solid #AB1919;
+    text-align: center;
+    font-size: 14px;
+    color: #AB1919;
+}
+
+/* Page Transition Layer */
+.page-transition {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(to right, #450A0A, #7a0d0d);
+    z-index: 9999;
+    transform: translateX(100%);
+    transition: transform 0.7s cubic-bezier(.77,0,.18,1);
+}
+
+    /* ตอนกำลังเปลี่ยนหน้า */
+    .page-transition.active {
+        transform: translateX(0);
+    }
+
+
+/* ========================================= */
+/* ===== ส่วนตะกร้าสินค้า (CART PANEL) ===== */
+/* ========================================= */
+
+.cart-panel {
+    font-family: 'TH Sarabun New', sans-serif;
+}
+
+/* --- OVERLAY (ฉากหลังดำ) --- */
+.cart-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    z-index: 9998; /* รองจากตะกร้า */
+}
+
+/* --- PANEL (กล่องตะกร้า) --- */
+.cart-panel {
+    position: fixed;
+    top: 0;
+    right: -420px;
+    width: 380px;
+    height: 100%;
+    background: #fff;
+    z-index: 9999; /* สูงสุด ทับทุกอย่าง */
+    transition: 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -4px 0 20px rgba(0,0,0,0.3);
+}
+
+    .cart-panel.active {
+        right: 0;
+    }
+
+/* --- HEADER --- */
+.cart-header {
+    background: #f6dcdc;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cart-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #7a0000;
+}
+
+.cart-close {
+    background: none;
+    border: 2px solid #7a0000;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+    cursor: pointer;
+    color: #7a0000;
+    display: flex; /* จัดไอคอน X ให้อยู่กลาง */
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- ITEMS LIST --- */
+.cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-img {
+    display: none !important; /* ซ่อนรูปภาพตามที่ขอ */
+}
+
+/* กลุ่มชื่อและราคา */
+.cart-info-group {
+    flex: 1;
+    padding-right: 10px;
+}
+
+/* ชื่อสินค้า (ปรับ font Sarabun New ให้ใหญ่) */
+.cart-item-name {
+    font-family: 'TH Sarabun New', sans-serif;
+    font-size: 20px; /* ขนาดกำลังดีสำหรับ Sarabun */
+    font-weight: bold;
+    line-height: 1.1;
+    color: #333;
+    margin-bottom: 4px;
+}
+
+/* ราคา */
+.cart-item-price {
+    font-family: 'Kanit', sans-serif; /* ราคาใช้เลข Kanit อ่านง่ายกว่า */
+    color: #b22222;
+    font-size: 14px;
+}
+
+/* --- ปุ่ม +/- (ปรับให้เล็กลง) --- */
+.cart-qty {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* เพิ่มระยะห่างนิดนึง เพราะไม่มีกล่องแล้วเดี๋ยวจะดูเบียดไป */
+    background: transparent; /* เอาสีเทาออก */
+    padding: 0;
+    margin-right: 15px; /* เว้นระยะห่างจากถังขยะให้ดูโล่งขึ้น */
+}
+
+    .cart-qty button {
+        border: none;
+        background: #8b0000;
+        color: white;
+        /* ขนาดปุ่ม */
+        width: 20px;
+        height: 20px;
+        font-size: 12px;
+        cursor: pointer;
+        border-radius: 4px; /* ปรับมุมมนนิดๆ ให้ดูนุ่มนวล */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.2s;
+        padding: 0;
+    }
+
+        .cart-qty button:hover {
+            background: #a30000;
+        }
+
+    .cart-qty span {
+        min-width: 20px;
+        text-align: center;
+        font-weight: bold;
+        font-size: 16px; /* ขยับตัวเลขให้ใหญ่นิดนึงให้สมดุล */
+        font-family: 'Kanit', sans-serif;
+    }
+
+/* --- ปุ่มลบ (ถังขยะใหญ่ขึ้น) --- */
+.cart-delete {
+    cursor: pointer;
+    color: #999;
+    /* ขนาดไอคอนใหญ่ 24px */
+    font-size: 24px;
+    padding: 5px;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+}
+
+    .cart-delete:hover {
+        color: #dc3545;
+        transform: scale(1.2);
+    }
+
+/* --- FOOTER --- */
+.cart-footer {
+    background: #fff1f1;
+    padding: 15px;
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 20px;
+    font-weight: bold;
+    color: #7a0000;
+    margin-bottom: 15px;
+    font-family: 'TH Sarabun New', sans-serif;
+}
+
+.checkout-btn {
+    width: 100%;
+    padding: 12px;
+    background: #8b0000;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px; /* ปรับขนาดตัวหนังสือปุ่ม */
+    font-weight: bold;
+    cursor: pointer;
+    font-family: 'TH Sarabun New', sans-serif;
+}
+
+    .checkout-btn:hover {
+        background: #a30000;
+    }
+
+/* ========================================= */
+
+
+
+/* ===== LOGOUT BUTTON STYLE ===== */
+/* สไตล์ปุ่มออกจากระบบ (เฉพาะปุ่มนี้) */
+.logout-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px; /* ความกว้างปุ่ม */
+    height: 35px; /* ความสูงปุ่ม (เท่ากันจะเป็นวงกลม) */
+
+    background: transparent;
+    border: 1px solid #FFD700; /* ขอบสีทอง */
+    border-radius: 50%; /* ทำเป็นวงกลม */
+
+    color: #FFD700; /* สีไอคอนทอง */
+    text-decoration: none;
+    margin-left: 10px; /* เว้นระยะจากชื่อ User */
+    transition: all 0.3s ease;
+}
+
+    /* ปรับขนาดไอคอนข้างใน */
+    .logout-btn i {
+        font-size: 16px;
+        margin-left: 6px;
+        margin-top: 3px;
+    }
+
+    /* เอฟเฟกต์ตอนเอาเมาส์ชี้ */
+    .logout-btn:hover {
+        background-color: #FFD700; /* พื้นหลังทอง */
+        color: #450A0A; /* ไอคอนเปลี่ยนเป็นสีแดงเข้ม */
+        transform: scale(1.1); /* ขยายใหญ่นิดนึง */
+        box-shadow: 0 0 8px rgba(255, 215, 0, 0.6); /* เงาเรืองแสง */
+    }
+
+.username-label {
+    color: white;
+    font-weight: 600;
+    margin-right: 10px;
+    font-family: 'Kanit', sans-serif;
+}

@@ -1,0 +1,282 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'TH Sarabun New', 'Segoe UI', sans-serif;
+}
+
+/* แถบบน */
+#Header {
+    background-color: #450A0A;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+    border-bottom: 1px solid rgba(255, 215, 0, 0.4); /* เส้นทองบาง */
+}
+
+/* คอนเทนเนอร์ */
+.nav-container {
+    width: 100%;
+    max-width: 1300px;
+    margin: auto;
+    padding: 0 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* โลโก้ */
+.nav-logo a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    background-color: #450A0A; /* สีเดียวกับ Header */
+    padding: 6px 0px 6px 0px;
+}
+
+/* รูปโลโก้ */
+.nav-logo img {
+    height: 60px;
+}
+
+/* กล่องข้อความ */
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+    /* ไทย */
+    .logo-text .thai {
+        font-size: 15px;
+        font-family: 'Charm', cursive;
+        font-weight: bold;
+        color: #f5c86a;
+        letter-spacing: 1px;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+    }
+
+    /* อังกฤษ */
+    .logo-text .eng {
+        font-size: 10px;
+        color: #ffffff;
+        font-family: 'Charm', cursive;
+        font-style: italic;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+    }
+
+/* เมนูกลาง */
+.nav-menu {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1; /* ดันให้เมนูกินพื้นที่กลาง */
+}
+
+    .nav-menu li {
+        margin: 0 32px;
+    }
+
+    .nav-menu a {
+        text-decoration: none;
+        color: #FEF3C7;
+        font-size: 22px;
+        font-weight: bold;
+        padding: 6px;
+    }
+
+        .nav-menu a:hover {
+            color: #FFD700 !important;
+            transform: scale(1.15);
+        }
+
+/* พื้นที่เนื้อหาหลัก */
+
+
+
+/* ไอคอนขวา */
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+    /* บังคับสีลิงก์ทุกสถานะ */
+    .nav-icons .icon,
+    .nav-icons .icon:link,
+    .nav-icons .icon:visited,
+    .nav-icons .icon:hover,
+    .nav-icons .icon:active {
+        color: #ffffff !important; /* สีขาวปกติ */
+        text-decoration: none;
+    }
+
+        /* ตัวไอคอน */
+        .nav-icons .icon i {
+            font-size: 20px;
+            color: inherit !important;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        /* ตอน hover */
+        .nav-icons .icon:hover {
+            color: #FFD700 !important; /* ทอง */
+            transform: scale(1.15);
+        }
+
+
+
+.footer {
+    background: linear-gradient(to bottom, #4b0d0d, #2a0202);
+    color: #f5c86a;
+    padding: 50px 0 0;
+    font-family: 'TH Sarabun New', sans-serif;
+    position: relative;
+}
+
+    .footer::before {
+        content: "";
+        position: absolute;
+        top: 0; /* ระยะห่างจากขอบบน */
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        height: 1px;
+        background: #AB1919;
+    }
+
+.footer-container {
+    max-width: 1300px;
+    margin: auto;
+    padding: 0 70px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr; /* เท่ากันทั้ง 3 คอลัมน์ */
+    gap: 80px;
+    align-items: start;
+}
+
+/* คอลัมน์ */
+.footer-col h2 {
+    margin-bottom: 15px;
+    color: #FDED9C;
+    font-size: 30px;
+}
+
+.footer-col h3 {
+    margin-bottom: 15px;
+    color: #FDED9C;
+    font-size: 30px;
+}
+
+.footer-title {
+    font-family: 'Charm', cursive;
+    font-size: 26px;
+}
+
+.footer-col p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #DF9BAE;
+}
+
+/* เมนู */
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+    .footer-col ul li {
+        margin-bottom: 10px;
+    }
+
+        .footer-col ul li a {
+            text-decoration: none;
+            color: #DF9BAE;
+            font-size: 18px;
+            transition: all 0.2s ease;
+        }
+
+            .footer-col ul li a:hover {
+                color: #AB1919;
+                padding-left: 6px;
+            }
+
+.footer-col.menu {
+    justify-self: center; /* กล่องอยู่กลางช่อง Grid */
+    text-align: left; /* ตัวหนังสือยังชิดซ้าย อ่านง่าย */
+}
+
+.footer-col.contact {
+    justify-self: start; /* ดึงเข้ามาทางซ้าย */
+    padding-left: 100px; /* ระยะขยับ ปรับเลขได้ตามใจ */
+}
+
+/* เส้นล่าง */
+.footer-bottom {
+    margin-top: 40px;
+    padding: 15px 0;
+    border-top: 1px solid #AB1919;
+    text-align: center;
+    font-size: 14px;
+    color: #AB1919;
+}
+
+/* Page Transition Layer */
+.page-transition {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(to right, #450A0A, #7a0d0d);
+    z-index: 9999;
+    transform: translateX(100%);
+    transition: transform 0.7s cubic-bezier(.77,0,.18,1);
+}
+
+    /* ตอนกำลังเปลี่ยนหน้า */
+    .page-transition.active {
+        transform: translateX(0);
+    }
+
+/* ชื่อ Username (Admin) */
+.username-label {
+    color: white; /* หรือสีทอง #FFD700 ตามธีม */
+    font-weight: 600;
+    margin-right: 10px;
+    font-family: 'Kanit', sans-serif;
+    font-size: 16px;
+}
+
+/* ปุ่ม Logout วงกลม */
+.logout-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    background: transparent;
+    border: 1px solid #FFD700; /* ขอบสีทอง */
+    border-radius: 50%;
+    color: #FFD700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+    /* ไอคอนข้างในปุ่ม */
+    .logout-btn i {
+        font-size: 16px;
+        /* ดันไอคอนไปขวานิดนึงเพื่อให้ดู visual center */
+        margin-left: 4px !important;
+        margin-top: 2px;
+    }
+
+    /* เอฟเฟกต์ตอนชี้ */
+    .logout-btn:hover {
+        background-color: #FFD700;
+        color: #450A0A; /* สีพื้นหลังแดงเดิมของ Admin */
+        transform: scale(1.1);
+        box-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+    }
